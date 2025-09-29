@@ -1,0 +1,1 @@
+const hamburger=document.querySelector(".hamburger"),navLinks=document.querySelector("nav ul");hamburger.addEventListener("click",()=>{navLinks.classList.toggle("active"),hamburger.querySelectorAll(".bar").forEach(e=>{e.classList.toggle("bar1"),e.classList.toggle("bar2"),e.classList.toggle("bar3")})});

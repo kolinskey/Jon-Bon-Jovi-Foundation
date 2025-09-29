@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Celebrity Foundation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <header>
+        <a href="../index.html" class="logo">Celebrity Foundation</a>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../news.html">News</a></li>
+                <li><a href="../getinvolved.html">Get Involved</a></li>
+                <li><a href="index.html">Donate</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </header>
+    <section>
+        <h2>Donate to Make a Difference</h2>
+        <p>Your donations help fight hunger, poverty, and homelessness. All contributions are tax-deductible. Suggested amounts: $20, $50, $100. Recurring options available where supported.</p>
+        <p>Note: This site uses HTTPS for security (enabled on GitHub Pages).</p>
+        
+        <div class="donation-option">
+            <h3>Pay with Card (Stripe)</h3>
+            <p>Secure card payments. Replace 'pk_test_...' with your Stripe publishable key.</p>
+            <button id="checkout-button" style="background:#007bff;color:#fff;padding:10px 20px;border:none;border-radius:5px;cursor:pointer;">Donate $20</button>
+            <script>
+                var stripe = Stripe('pk_test_YOUR_PUBLISHABLE_KEY');
+                var checkoutButton = document.getElementById('checkout-button');
+                checkoutButton.addEventListener('click', function () {
+                    stripe.redirectToCheckout({
+                        lineItems: [{price: 'price_YourPriceID', quantity: 1}],
+                        mode: 'payment',
+                        successUrl: 'https://yourdomain.com/success',
+                        cancelUrl: 'https://yourdomain.com/cancel'
+                    });
+                });
+            </script>
+        </div>
+        
+        <div class="donation-option">
+            <h3>PayPal</h3>
+            <p>Use PayPal for easy donations. Generate your button at paypal.com/donate/buttons and paste here.</p>
+            <form action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="YOUR_PAYPAL_BUTTON_ID" />
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+                <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+            </form>
+        </div>
+        
+        <div class="donation-option">
+            <h3>Chime</h3>
+            <p>Send money via the Chime app to our account. Use username: $YourChimeUsername or email: donations@celebrityfoundation.org.</p>
+            <a href="https://www.chime.com/" target="_blank" rel="noopener noreferrer" style="background:#007bff;color:#fff;padding:10px 20px;border-radius:5px;text-decoration:none;">Open Chime App</a>
+        </div>
+        
+        <div class="donation-option">
+            <h3>Cryptocurrency</h3>
+            <p>Donate BTC or ETH. Scan the QR or copy address.</p>
+            <h4>Bitcoin (BTC)</h4>
+            <p>Address: YOUR_BTC_ADDRESS</p>
+            <img class="qr-code" src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=bitcoin:YOUR_BTC_ADDRESS" alt="BTC QR Code">
+            <h4>Ethereum (ETH)</h4>
+            <p>Address: YOUR_ETH_ADDRESS</p>
+            <img class="qr-code" src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=ethereum:YOUR_ETH_ADDRESS" alt="ETH QR Code">
+        </div>
+        
+        <p>Thank you for your support! You'll receive a confirmation email.</p>
+    </section>
+    <footer>
+        <!-- Same footer -->
+        <p>Contact: info@celebrityfoundation.org | Philadelphia, PA</p>
+        <div class="social">
+            <a href="https://facebook.com" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2025 Celebrity Foundation. All rights reserved. <a href="#">Privacy Policy</a></p>
+        <p><a href="https://forms.gle/example" target="_blank">Sign up for our newsletter</a></p>
+    </footer>
+</body>
+</html>
